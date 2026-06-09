@@ -1,10 +1,23 @@
 spring:
+  # 服务名（必须！对应Nacos的DataID）
   application:
     name: order-service
+
+  # Nacos 配置中心
   cloud:
     nacos:
+      # 注册中心
       discovery:
         server-addr: localhost:8848
+      # 配置中心
+      config:
+        server-addr: localhost:8848
+        file-extension: yml
+        refresh-enabled: true
+
+  # 这里必须在 spring 下面！！！
+  config:
+    import: "nacos:${spring.application.name}.${spring.cloud.nacos.config.file-extension}"
 
 server:
   port: 8000
